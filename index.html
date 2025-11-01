@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogja Heritage - Jelajahi Warisan Budaya Yogyakarta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c1810;
+            background-color: #f5f1e8;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #4a2c1a 0%, #6b4423 100%);
+            color: #f5f1e8;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f5f1e8;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(74, 44, 26, 0.7), rgba(107, 68, 35, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%236b4423" width="1200" height="600"/><path fill="%234a2c1a" d="M0 300L50 320L100 310L150 330L200 315L250 335L300 320L350 340L400 325L450 345L500 330L550 350L600 335L650 355L700 340L750 360L800 345L850 365L900 350L950 370L1000 355L1050 375L1100 360L1150 380L1200 365V600H0Z"/></svg>') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f5f1e8;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #2c1810;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #f0c844;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #f5f1e8;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #2c1810;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #4a2c1a;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #d4af37;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #6b4423;
+        }
+
+        .service-card h3 {
+            color: #4a2c1a;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #5a4a3a;
+            line-height: 1.8;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid #e0d5c1;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            border-color: #d4af37;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #d4af37;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            color: #4a2c1a;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: #6b4423;
+            font-weight: bold;
+            margin: 1.5rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #7a6a5a;
+        }
+
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            color: #5a4a3a;
+            border-bottom: 1px solid #e0d5c1;
+        }
+
+        .features li:before {
+            content: "✓ ";
+            color: #d4af37;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 2px solid #d4af37;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a2c1a;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0d5c1;
+            border-radius: 5px;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        /* Footer */
+        footer {
+            background: #4a2c1a;
+            color: #f5f1e8;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: #f5f1e8;
+            margin: 5% auto;
+            padding: 2rem;
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #4a2c1a;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🏛️ Jogja Heritage</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#pricing">Harga</a></li>
+                <li><a href="#register">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Jelajahi Warisan Budaya Yogyakarta</h1>
+            <p>Temukan keindahan sejarah, seni, dan tradisi Jogja yang memukau melalui tur eksklusif dan pengalaman tak terlupakan</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('pricing')">Pesan Tour Sekarang</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('register')">Daftar Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Layanan Kami</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🗺️</div>
+                <h3>Tour Guide Heritage</h3>
+                <p>Jelajahi situs bersejarah Jogja dengan pemandu profesional yang berpengalaman. Dapatkan wawasan mendalam tentang Keraton, Taman Sari, Candi Prambanan, dan banyak lagi.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>Kunjungan Museum</h3>
+                <p>Akses eksklusif ke museum-museum terbaik di Jogja. Pelajari sejarah, budaya, dan seni tradisional Jawa dengan koleksi artefak yang memukau.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Galeri Seni Tradisional</h3>
+                <p>Nikmati karya seni batik, wayang, dan lukisan tradisional. Kesempatan berinteraksi langsung dengan seniman lokal dan workshop kreatif.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Paket Harga</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Paket Dasar</h3>
+                <div class="price">Rp 150.000 <span>/ orang</span></div>
+                <ul class="features">
+                    <li>Tour 1 lokasi heritage</li>
+                    <li>Durasi 3 jam</li>
+                    <li>Pemandu berbahasa Indonesia</li>
+                    <li>Air mineral gratis</li>
+                    <li>Dokumentasi foto</li>
+                </ul>
+                <button class="btn btn-primary" onclick="openBookingModal('Paket Dasar')">Pesan Sekarang</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Paket Premium</h3>
+                <div class="price">Rp 275.000 <span>/ orang</span></div>
+                <ul class="features">
+                    <li>Tour 3 lokasi heritage</li>
+                    <li>Durasi 6 jam</li>
+                    <li>Pemandu multibahasa</li>
+                    <li>Makan siang tradisional</li>
+                    <li>Tiket masuk semua lokasi</li>
+                    <li>Souvenir eksklusif</li>
+                </ul>
+                <button class="btn btn-primary" onclick="openBookingModal('Paket Premium')">Pesan Sekarang</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Paket Keluarga</h3>
+                <div class="price">Rp 850.000 <span>/ 4 orang</span></div>
+                <ul class="features">
+                    <li>Tour full day (8 jam)</li>
+                    <li>5 lokasi heritage pilihan</li>
+                    <li>Transportasi AC included</li>
+                    <li>Makan siang & snack</li>
+                    <li>Workshop batik/wayang</li>
+                    <li>Album foto keluarga</li>
+                </ul>
+                <button class="btn btn-primary" onclick="openBookingModal('Paket Keluarga')">Pesan Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register">
+        <h2 class="section-title">Daftar Member</h2>
+        <form class="registration-form" onsubmit="handleRegistration(event)">
+            <div class="form-group">
+                <label for="name">Nama Lengkap *</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Nomor Telepon *</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="interest">Minat Utama *</label>
+                <select id="interest" required>
+                    <option value="">Pilih minat Anda</option>
+                    <option value="tour">Tour Heritage</option>
+                    <option value="museum">Kunjungan Museum</option>
+                    <option value="gallery">Galeri Seni</option>
+                    <option value="all">Semua Layanan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan (Opsional)</label>
+                <textarea id="message" rows="4" placeholder="Ceritakan tentang minat Anda terhadap budaya Jogja..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Sekarang</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>🏛️ Jogja Heritage</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>+62 274 123 4567</span>
+                </div>
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>info@jogjaheritage.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Jl. Malioboro No. 123, Yogyakarta</span>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">© 2025 Jogja Heritage. Melestarikan Budaya, Menginspirasi Generasi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="color: #4a2c1a; margin-bottom: 1rem;">Terima Kasih! 🎉</h2>
+            <p style="color: #5a4a3a; line-height: 1.8;">Anda telah memilih <strong id="selectedPackage"></strong>. Tim kami akan segera menghubungi Anda untuk konfirmasi booking.</p>
+            <p style="color: #6b4423; margin-top: 1rem;">Hubungi kami: <strong>+62 274 123 4567</strong></p>
+            <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 1.5rem;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openBookingModal(packageName) {
+            document.getElementById('selectedPackage').textContent = packageName;
+            document.getElementById('bookingModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function handleRegistration(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Terima kasih ${name}! Pendaftaran Anda telah berhasil. Kami akan mengirimkan informasi lebih lanjut melalui email.`);
+            event.target.reset();
+            scrollToSection('home');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
